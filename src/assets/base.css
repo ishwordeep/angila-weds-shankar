@@ -1,0 +1,163 @@
+:root {
+  color-scheme: dark;
+  --greige: #d9d2cc;
+  --ivory: #f2f1ef;
+  --paper: #fbfaf8;
+  --champagne: #d9b18e;
+  --champagne-text: #eccfb0;
+  --terracotta: #a67564;
+  --terracotta-text: #8a5546;
+  --brown: #723e31;
+  --brown-glow: #7c4738;
+  --deep: #5a2e24;
+  --hairline: rgba(217, 177, 142, 0.7);
+  --serif: 'Cormorant Garamond', 'Tiro Devanagari Hindi', Georgia, serif;
+  --sans: Jost, 'Tiro Devanagari Hindi', system-ui, sans-serif;
+  --script: 'Pinyon Script', 'Tiro Devanagari Hindi', cursive;
+  --devanagari: 'Tiro Devanagari Hindi', serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  background: var(--deep);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ivory);
+  font: 300 16px/1.6 var(--sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A fixed layer instead of background-attachment: fixed, which iOS Safari does not honour. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 120% 60% at 50% 0%, var(--brown-glow) 0%, var(--brown) 45%, var(--deep) 100%);
+}
+
+body.is-sealed {
+  overflow: hidden;
+  height: 100svh;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+svg {
+  display: block;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  /* The invitation flaps swing out wider than a phone screen. */
+  overflow-x: clip;
+  text-align: center;
+}
+
+main:focus {
+  outline: none;
+}
+
+.section {
+  padding: 40px 22px 80px;
+}
+
+.devanagari {
+  font-family: var(--devanagari);
+  font-size: 16px;
+}
+
+.tagline {
+  text-wrap: balance;
+  font: italic 300 clamp(19px, 5vw, 22px)/1.35 var(--serif);
+  color: var(--champagne-text);
+}
+
+.label {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 400 12px var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    transform 0.15s;
+}
+
+.pill:hover {
+  background-color: rgba(217, 177, 142, 0.22);
+}
+
+.pill:active {
+  transform: scale(0.97);
+}
+
+.pill:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.is-still *,
+.is-still *::before,
+.is-still *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

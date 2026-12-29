@@ -1,0 +1,41 @@
+# Design
+
+A ribbon-tied envelope and a stack of ivory letterpress cards laid on deep brown velvet. Intimate and phone-first.
+
+## Colours
+
+Tokens live in `src/assets/base.css`.
+
+| Token                                 | Value                             | Use                                       |
+| ------------------------------------- | --------------------------------- | ----------------------------------------- |
+| `--deep` / `--brown` / `--brown-glow` | `#5a2e24` / `#723e31` / `#7c4738` | Page ground, lit from the top             |
+| `--paper` / `--ivory` / `--greige`    | `#fbfaf8` / `#f2f1ef` / `#d9d2cc` | Cards; text on brown; quiet text on brown |
+| `--champagne`                         | `#d9b18e`                         | Hairlines, ribbon and ornament only       |
+| `--champagne-text`                    | `#eccfb0`                         | Accent text on brown                      |
+| `--terracotta`                        | `#a67564`                         | Lace and ornament only                    |
+| `--terracotta-text`                   | `#8a5546`                         | Accent text on paper                      |
+
+The `-text` variants exist because the ornament colours are too faint for small type.
+
+## Type
+
+- Cormorant Garamond: headings, quotes and running lines. Section titles are spaced capitals.
+- Jost: labels, dates, buttons and practical details. Never below 12px.
+- Pinyon Script: ampersands, signatures and the guest's name only.
+- Tiro Devanagari Hindi: all Nepali text.
+
+## Shape and layout
+
+- Photos sit in arches; cards have arched tops or notched corners.
+- One centred column on phones. From 820–900px, events and story sit side by side, while the quotes, gallery and finale
+  run the full width.
+
+## Motion
+
+- Scroll motion goes through `useMotion`, which skips it for visitors who ask for reduced motion.
+- An element's transform has one owner: GSAP animates a wrapper, CSS animates what is inside it.
+- Never transform a scroll-snap item or a scroll trigger that moves far: both are measured where they are drawn.
+  Move a child instead.
+- Photos arrive once and settle. They are not tied to the scrollbar, which would leave them half-faded mid-scroll.
+- Petals stay behind the content.
+- A pulsing wax seal (`WaxSeal`) marks everything that opens or turns. Do not use it as plain decoration.

@@ -1,0 +1,31 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- Wedding invitation site: sealed envelope, portrait, greeting, story, countdown, event cards, gallery,
+  personal invitation and palace finale.
+- Personal guest links with `#for-Guest-Name`.
+- One config file for names, dates, venues and contacts.
+- `romantic-writer` project skill for the wording on the site, guided by Kafka, Dostoevsky, Rithvik Singh and
+  Ravinder Singh.
+
+### Changed
+
+- The personal invitation stays closed until its seal is tapped, then opens slowly. It is redesigned around the
+  guest's name and the two dates, without a photo, and fits on one phone screen.
+- The gallery turns through three photos in an endless loop, and can still be swiped. The buttons are gone.
+- Event cards turn with a small wax seal instead of a "See details" button.
+- Removed the sample notes, the envelope's dedication and the event cards' hint.
+- Wedding venue is Creek Resort, Dhading. Each event now has its own city for its map and calendar links.
+- Wedding on 28 Magh 2083 (11 February 2027), reception on 29 Magh (12 February 2027).
+- All wording rewritten in the `romantic-writer` voice. Original lines replace the literary quotes.
+- The couple's names stack on two lines under the portrait, with the reference's sizes and spacing.
+- Story photos lay themselves down and develop once, instead of staying faded and tilted while scrolling.
+- The first portrait rests straight, and photos follow the mouse wheel smoothly.
+
+### Fixed
+
+- Gallery photos stopped about 50px off-centre.
+- Ganesha's raised hand was cropped on the left.
