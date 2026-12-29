@@ -4,7 +4,7 @@
 
 ### Added
 
-- Wedding invitation site: sealed envelope, portrait, greeting, story, countdown, event cards, gallery,
+- Wedding invitation site: sealed envelope, portrait, greeting, story, countdown, event cards,
   personal invitation and palace finale.
 - Personal guest links with `#for-Guest-Name`.
 - One config file for names, dates, venues and contacts.
@@ -20,7 +20,7 @@
 - The first screen separates into layers while scrolling, and the finale walks up to the couple in the palace doorway.
 - The personal invitation stays closed until its seal is tapped, then opens slowly. It is redesigned around the
   guest's name and the two dates, without a photo, and fits on one phone screen.
-- The gallery turns through three photos in an endless loop, and can still be swiped. The buttons are gone.
+- The photo gallery is gone.
 - Event cards turn with a small wax seal instead of a "See details" button.
 - Removed the sample notes, the envelope's dedication and the event cards' hint.
 - Wedding venue is Creek Resort, Dhading. Each event now has its own city for its map and calendar links.
@@ -32,5 +32,4 @@
 
 ### Fixed
 
-- Gallery photos stopped about 50px off-centre.
 - Ganesha's raised hand was cropped on the left.

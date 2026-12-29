@@ -27,14 +27,14 @@ The `-text` variants exist because the ornament colours are too faint for small 
 ## Shape and layout
 
 - Photos sit in arches; cards have arched tops or notched corners.
-- One centred column on phones. From 820–900px, events and story sit side by side, while the quotes, gallery and finale
+- One centred column on phones. From 820–900px, events and story sit side by side, while the quotes and finale
   run the full width.
 
 ## Motion
 
 - Scroll motion goes through `useMotion`, which skips it for visitors who ask for reduced motion.
 - An element's transform has one owner: GSAP animates a wrapper, CSS animates what is inside it.
-- Never transform a scroll-snap item or a scroll trigger that moves far: both are measured where they are drawn.
+- Never transform a scroll trigger that moves far: it is measured where it is drawn.
   Move a child instead.
 - Photos arrive once and settle. They are not tied to the scrollbar, which would leave them half-faded mid-scroll.
 - Petals stay behind the content. The three large, blurred ones on the first screen pass in front, but only at the edges.

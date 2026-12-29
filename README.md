@@ -11,7 +11,7 @@ npm run lint
 
 ## Editing the details
 
-Everything lives in `src/config/wedding.js`: names, dates, venues, contacts, story and gallery.
+Everything lives in `src/config/wedding.js`: names, dates, venues, contacts and story.
 The countdown, map links and link preview follow from it.
 
 Before sending the link to guests:

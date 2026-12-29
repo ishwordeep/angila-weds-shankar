@@ -12,7 +12,6 @@ import QuoteInterlude from './components/QuoteInterlude.vue'
 import LoveStory from './components/LoveStory.vue'
 import CountdownCard from './components/CountdownCard.vue'
 import EventCards from './components/EventCards.vue'
-import PhotoGallery from './components/PhotoGallery.vue'
 import PersonalInvitation from './components/PersonalInvitation.vue'
 import PalaceFinale from './components/PalaceFinale.vue'
 import MusicButton from './components/MusicButton.vue'
@@ -63,7 +62,6 @@ onMounted(() => document.fonts.ready.then(refreshScrollMotion))
         text="In time we will lose our glasses, our keys and most of our arguments. Never each other."
         has-silk
       />
-      <PhotoGallery :photos="wedding.gallery" :is-still="isStill" />
       <PersonalInvitation />
       <PalaceFinale />
       <SiteFooter v-model:is-still="isStill" />

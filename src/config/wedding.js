@@ -78,10 +78,4 @@ export const wedding = {
       text: 'Forever sounded too far away. So we promised tomorrow, and every tomorrow after it.',
     },
   ],
-
-  gallery: [
-    { src: 'img/bride-close.jpg', alt: 'The bride in profile', caption: 'the reason he looks up' },
-    { src: 'img/couple-paint.jpg', alt: 'The couple, painted', caption: 'the world can wait' },
-    { src: 'img/groom.jpg', alt: 'The groom, arms folded', caption: 'the reason she laughs' },
-  ],
 }
