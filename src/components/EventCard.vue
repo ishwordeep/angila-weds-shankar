@@ -3,7 +3,7 @@ import { nextTick, ref } from 'vue'
 import { gsap, useMotion } from '../composables/useMotion.js'
 import { longDate, time, weekday } from '../utils/dates.js'
 import WaxSeal from './WaxSeal.vue'
-import { calendarLink, mapLink, venueAddress } from '../utils/links.js'
+import { mapLink, venueAddress } from '../utils/links.js'
 
 const props = defineProps({
   event: { type: Object, required: true },
@@ -76,7 +76,6 @@ useMotion(card, (root) => {
           </div>
         </dl>
         <p class="links">
-          <a class="pill" :href="calendarLink(event)" target="_blank" rel="noopener">Add to calendar</a>
           <a class="pill" :href="mapLink(event)" target="_blank" rel="noopener">Open map</a>
         </p>
         <button ref="returnButton" class="turn turn-back" type="button" aria-label="Turn back" @click="turn">

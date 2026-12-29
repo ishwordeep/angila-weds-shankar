@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { gsap, useMotion } from '../composables/useMotion.js'
+import DiyaRow from './DiyaRow.vue'
 import ParallaxPhoto from './ParallaxPhoto.vue'
 import SectionHeading from './SectionHeading.vue'
 
@@ -36,7 +37,7 @@ useMotion(story, () => {
   <section ref="story" class="section">
     <SectionHeading title="How we became us" tagline="a love story, told slowly" />
     <div class="moments">
-      <article v-for="moment in moments" :key="moment.title" class="moment">
+      <article v-for="(moment, index) in moments" :key="moment.title" class="moment">
         <figure class="polaroid">
           <ParallaxPhoto class="photo" v-bind="moment.photo" />
           <figcaption>{{ moment.caption }}</figcaption>
@@ -46,6 +47,8 @@ useMotion(story, () => {
           <h3>{{ moment.title }}</h3>
           <p class="text">{{ moment.text }}</p>
         </div>
+        <!-- More light with every chapter: 3, 5, then 7 lamps. -->
+        <DiyaRow class="lamps" :count="3 + index * 2" />
       </article>
     </div>
   </section>
@@ -61,7 +64,15 @@ useMotion(story, () => {
 }
 
 .moment {
+  display: flex;
+  flex-direction: column;
   width: min(100%, 360px);
+}
+
+/* Level with each other when the chapters sit side by side, however long their texts are. */
+.lamps {
+  margin-top: auto;
+  padding-top: 18px;
 }
 
 .polaroid {

@@ -19,13 +19,19 @@ function backToTop() {
       <button class="pill" type="button" @click="backToTop">Back to the beginning</button>
       <button class="pill" type="button" :aria-pressed="isStill" @click="isStill = !isStill">Pause motion</button>
     </div>
+    <p class="credit">
+      Music: <a href="https://incompetech.com" target="_blank" rel="noopener">“Canon in D for Two Harps”</a> by Kevin
+      MacLeod, edited,
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+    </p>
   </footer>
 </template>
 
 <style scoped>
 footer {
   position: relative;
-  padding: 48px 22px max(48px, env(safe-area-inset-bottom));
+  /* Room at the end for the music button, which floats over the corner. */
+  padding: 48px 22px calc(76px + env(safe-area-inset-bottom));
   background: var(--deep);
   color: var(--greige);
 }
@@ -42,6 +48,16 @@ h2 {
   justify-content: center;
   gap: 10px;
   margin-top: 24px;
+}
+
+.credit {
+  margin-top: 26px;
+  font-size: 13px;
+}
+
+.credit a {
+  color: inherit;
+  text-underline-offset: 3px;
 }
 
 .pill[aria-pressed='true'] {

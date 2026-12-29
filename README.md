@@ -12,7 +12,7 @@ npm run lint
 ## Editing the details
 
 Everything lives in `src/config/wedding.js`: names, dates, venues, contacts, story and gallery.
-The countdown, calendar links, map links and link preview follow from it.
+The countdown, map links and link preview follow from it.
 
 Before sending the link to guests:
 
@@ -22,6 +22,9 @@ Before sending the link to guests:
 
 `public/img/link-preview.jpg` is the picture chat apps show with the link. The names and date are part of the image, so
 remake it if they change.
+
+The music is `public/audio/music.mp3`. To use another track, replace the file and the credit in `SiteFooter.vue`. Make the
+file itself quiet (about -32 LUFS), because iPhones ignore the volume a page asks for.
 
 Photos are in `public/img`. Keep the file names, or update the paths in the config, `HeroPortrait.vue`
 and `assets/art/finale-palace.svg`.

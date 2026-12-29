@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { wedding } from './config/wedding.js'
 import { refreshScrollMotion } from './composables/useMotion.js'
+import { useMusic } from './composables/useMusic.js'
 import SvgSymbols from './components/SvgSymbols.vue'
 import SealedEnvelope from './components/SealedEnvelope.vue'
 import FallingPetals from './components/FallingPetals.vue'
@@ -14,12 +15,20 @@ import EventCards from './components/EventCards.vue'
 import PhotoGallery from './components/PhotoGallery.vue'
 import PersonalInvitation from './components/PersonalInvitation.vue'
 import PalaceFinale from './components/PalaceFinale.vue'
+import MusicButton from './components/MusicButton.vue'
 import SiteFooter from './components/SiteFooter.vue'
 
 const envelope = ref('sealed') // sealed → opening → open
 const isStill = ref(false)
 const content = ref(null)
+const { play: startMusic } = useMusic()
 const isOpen = computed(() => envelope.value === 'open')
+
+// Called straight from the guest's tap, because browsers refuse sound that starts any later.
+function beginOpening() {
+  envelope.value = 'opening'
+  startMusic()
+}
 
 async function revealInvitation() {
   envelope.value = 'open'
@@ -36,8 +45,9 @@ onMounted(() => document.fonts.ready.then(refreshScrollMotion))
 <template>
   <div :class="{ 'is-still': isStill }">
     <SvgSymbols />
-    <SealedEnvelope v-if="!isOpen" @opening="envelope = 'opening'" @opened="revealInvitation" />
+    <SealedEnvelope v-if="!isOpen" @opening="beginOpening" @opened="revealInvitation" />
     <FallingPetals v-if="isOpen" />
+    <MusicButton v-if="isOpen" />
 
     <main ref="content" tabindex="-1" :inert="!isOpen">
       <HeroPortrait :is-revealed="envelope !== 'sealed'" />

@@ -10,6 +10,9 @@ import MandalaMark from './MandalaMark.vue'
 import SectionHeading from './SectionHeading.vue'
 import WaxSeal from './WaxSeal.vue'
 
+const PETAL_COUNT = 34
+const PETAL_COLORS = ['#e9c9a6', '#c98a74', '#b8483f', '#e8a24a']
+
 const guestName = useGuestName()
 const guest = computed(() => guestName.value || wedding.defaultGuest)
 const longestWord = computed(() => Math.max(...guest.value.split(' ').map((word) => word.length)))
@@ -24,6 +27,24 @@ async function showCard() {
   card.value.focus({ preventScroll: true })
 }
 
+/** Petals leap out from behind the seal, then float down. Gone before `showCard` removes the cover they sit on. */
+function petalBurst(petals) {
+  const { random } = gsap.utils
+  const reach = Math.min(innerWidth * 0.44, 380)
+  return gsap
+    .timeline({ defaults: { stagger: { amount: 0.35, from: 'random' } } })
+    .set(petals, { opacity: 1, scale: () => random(0.8, 1.7), stagger: 0 }, 0)
+    .to(petals, { x: () => random(-reach, reach), duration: 2.7, ease: 'power3.out' }, 0)
+    .to(petals, { y: () => random(-300, -60), duration: 0.8, ease: 'power2.out' }, 0)
+    .to(petals, { y: () => random(120, 380), duration: 1.9, ease: 'sine.in' }, 0.8)
+    .to(
+      petals,
+      { rotation: () => random(-540, 540), rotationX: () => random(-360, 360), duration: 2.7, ease: 'sine.out' },
+      0,
+    )
+    .to(petals, { opacity: 0, duration: 0.6 }, 2.1)
+}
+
 /** Slow on purpose: the seal lifts, the doors part, then the words arrive one after another. */
 function open() {
   if (opening) return
@@ -36,6 +57,7 @@ function open() {
     .to(find('.seal'), { scale: 0.92, duration: 0.3 })
     .to(find('.hint'), { opacity: 0, duration: 0.6 }, 0)
     .to(find('.seal'), { scale: 1.2, y: -36, rotation: -12, opacity: 0, duration: 1.2 }, 0.3)
+    .add(petalBurst(find('.petal')), 0.9)
     .to(find('.flap-left'), { rotateY: -100, duration: 3.6 }, 0.9)
     .to(find('.flap-right'), { rotateY: 100, duration: 3.6 }, 0.9)
     .from(find('.card > *'), { opacity: 0, y: 26, duration: 1.5, stagger: 0.24, ease: 'power2.out' }, 2.5)
@@ -81,6 +103,14 @@ onUnmounted(() => opening?.kill())
       <button v-if="!isOpen" class="cover" type="button" :aria-label="`Open the invitation for ${guest}`" @click="open">
         <span class="flap flap-left"><MandalaMark /></span>
         <span class="flap flap-right"><MandalaMark /></span>
+        <span class="burst">
+          <i
+            v-for="n in PETAL_COUNT"
+            :key="n"
+            class="petal"
+            :style="{ '--petal': PETAL_COLORS[n % PETAL_COLORS.length] }"
+          />
+        </span>
         <span class="seal">
           <WaxSeal>
             <span class="initials" translate="no"
@@ -308,6 +338,18 @@ onUnmounted(() => opening?.kill())
   position: absolute;
   left: calc(50% - var(--seal-size) / 2);
   top: calc(var(--seal-middle) - var(--seal-size) / 2);
+}
+
+.burst {
+  position: absolute;
+  left: 50%;
+  top: var(--seal-middle);
+}
+
+.burst .petal {
+  margin: -8px 0 0 -6px;
+  background: linear-gradient(135deg, #f3dcc0, var(--petal) 60%);
+  opacity: 0;
 }
 
 .initials {

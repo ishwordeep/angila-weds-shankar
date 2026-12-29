@@ -8,12 +8,15 @@
   personal invitation and palace finale.
 - Personal guest links with `#for-Guest-Name`.
 - One config file for names, dates, venues and contacts.
+- Lamps that light one by one through the story, and a burst of petals when the personal invitation opens.
+- Soft harp music ("Canon in D for Two Harps" by Kevin MacLeod, CC BY 4.0) that starts with the envelope, with a mute button.
 - Link preview with a picture for Messenger, WhatsApp and other chat apps.
 - `romantic-writer` project skill for the wording on the site, guided by Kafka, Dostoevsky, Rithvik Singh and
   Ravinder Singh.
 
 ### Changed
 
+- The "Add to calendar" button is gone.
 - The first screen separates into layers while scrolling, and the finale walks up to the couple in the palace doorway.
 - The personal invitation stays closed until its seal is tapped, then opens slowly. It is redesigned around the
   guest's name and the two dates, without a photo, and fits on one phone screen.

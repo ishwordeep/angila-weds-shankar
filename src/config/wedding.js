@@ -5,7 +5,7 @@ const RECEPTION_AT = '2027-02-12T19:30:00+05:45'
 const CEREMONY_CITY = 'Dhading'
 
 // The only place to edit names, dates, venues and contacts.
-// Every date string, countdown, calendar link and map link is derived from here.
+// Every date string, countdown and map link is derived from here.
 export const wedding = {
   // While true, phone numbers are shown but not callable, so nobody rings a placeholder number.
   isDraft: true,
@@ -29,7 +29,6 @@ export const wedding = {
       title: 'The Wedding',
       nepaliTitle: 'विवाह',
       startsAt: BARAAT_AT,
-      endsAt: '2027-02-11T23:59:00+05:45',
       invitationTime: { label: 'Pheras at', at: CEREMONY_AT },
       schedule: [
         { label: 'Baraat', at: BARAAT_AT },
@@ -45,7 +44,6 @@ export const wedding = {
       title: 'The Reception',
       nepaliTitle: 'स्वागत समारोह',
       startsAt: RECEPTION_AT,
-      endsAt: '2027-02-12T23:30:00+05:45',
       invitationTime: { label: 'From', at: RECEPTION_AT },
       schedule: [
         { label: 'An evening of lights', at: RECEPTION_AT },

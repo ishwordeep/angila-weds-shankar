@@ -12,7 +12,7 @@ const petals = Array.from({ length: petalCount }, () => ({
 <template>
   <!-- Stays behind the content so petals never cover words. -->
   <div class="petals" aria-hidden="true">
-    <i v-for="(style, index) in petals" :key="index" :style="style" />
+    <i v-for="(style, index) in petals" :key="index" class="petal" :style="style" />
   </div>
 </template>
 
@@ -25,12 +25,7 @@ const petals = Array.from({ length: petalCount }, () => ({
 }
 
 i {
-  position: absolute;
   top: -20px;
-  width: 12px;
-  height: 16px;
-  border-radius: 70% 0;
-  background: linear-gradient(135deg, #e9c9a6, var(--terracotta));
   opacity: 0.75;
   animation: fall linear infinite;
 }

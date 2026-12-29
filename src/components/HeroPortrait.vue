@@ -74,9 +74,9 @@ watch(
       <p class="label scroll-hint">Scroll down</p>
     </div>
     <div class="near-petals" aria-hidden="true">
-      <i data-lag="-0.35" />
-      <i data-lag="-0.6" />
-      <i data-lag="-0.45" />
+      <i class="petal" data-lag="-0.35" />
+      <i class="petal" data-lag="-0.6" />
+      <i class="petal" data-lag="-0.45" />
     </div>
   </section>
 </template>
@@ -112,11 +112,8 @@ watch(
 
 /* Close to the eye, so large and out of focus. Kept at the edges, clear of the words. */
 .near-petals i {
-  position: absolute;
   width: 54px;
   height: 74px;
-  border-radius: 70% 0;
-  background: linear-gradient(135deg, #e9c9a6, var(--terracotta));
   opacity: 0.6;
   filter: blur(3px);
   will-change: transform;
