@@ -20,6 +20,9 @@ Before sending the link to guests:
 2. Set `isDraft` to `false`. This makes the phone numbers callable. The page itself does not warn about samples.
 3. Set `siteUrl` to the hosted address, so chat apps can show the preview photo.
 
+`public/img/link-preview.jpg` is the picture chat apps show with the link. The names and date are part of the image, so
+remake it if they change.
+
 Photos are in `public/img`. Keep the file names, or update the paths in the config, `HeroPortrait.vue`
 and `assets/art/finale-palace.svg`.
 

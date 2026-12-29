@@ -8,6 +8,7 @@
   personal invitation and palace finale.
 - Personal guest links with `#for-Guest-Name`.
 - One config file for names, dates, venues and contacts.
+- Link preview with a picture for Messenger, WhatsApp and other chat apps.
 - `romantic-writer` project skill for the wording on the site, guided by Kafka, Dostoevsky, Rithvik Singh and
   Ravinder Singh.
 

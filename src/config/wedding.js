@@ -11,7 +11,7 @@ export const wedding = {
   isDraft: true,
 
   // Full address once hosted, e.g. "https://example.com". Needed for the link preview image.
-  siteUrl: '',
+  siteUrl: 'https://angila-weds-shankar.vercel.app',
 
   bride: { firstName: 'Angila', fullName: 'Angila Kapri', family: 'Kapri', phone: '+977 980-1000000' },
   groom: { firstName: 'Shankar', fullName: 'Shankar Neupane', family: 'Neupane', phone: '+977 980-2000000' },
