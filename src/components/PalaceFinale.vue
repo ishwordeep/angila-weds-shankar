@@ -12,12 +12,24 @@ import CoupleNames from './CoupleNames.vue'
 const finale = ref(null)
 
 useMotion(finale, (root) => {
-  const whileHeld = { trigger: root, start: 'top top', end: 'bottom bottom', scrub: true }
-  const layer = { transformOrigin: '50% 100%', ease: 'none', scrollTrigger: whileHeld }
+  // Eased towards the scroll position, because a mouse wheel moves the page in steps.
+  const whileHeld = { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.6 }
+  const layer = { ease: 'none', scrollTrigger: whileHeld }
+  const marksMovement = {
+    ...whileHeld,
+    onUpdate: () => root.classList.add('is-moving'),
+    onScrubComplete: () => root.classList.remove('is-moving'),
+  }
 
+  // Walking up to the lit doorway: the nearer a layer is, the more it grows.
   gsap.fromTo('.sky', { yPercent: 12 }, { ...layer, yPercent: -14 })
-  gsap.fromTo('.palace', { yPercent: 8, scale: 1.08 }, { ...layer, yPercent: 0, scale: 1 })
-  gsap.fromTo('.garland', { scale: 1 }, { ...layer, transformOrigin: '50% 0%', scale: 1.06 })
+  gsap.fromTo(
+    '.palace',
+    { yPercent: 0, scale: 1 },
+    { yPercent: -13, scale: 2.8, ease: 'power1.in', scrollTrigger: marksMovement },
+  )
+  gsap.fromTo('.dusk', { opacity: 0 }, { ...layer, opacity: 1 })
+  gsap.fromTo('.garland', { scale: 1 }, { ...layer, transformOrigin: '50% 0%', scale: 1.12 })
   gsap.utils.toArray('.sl').forEach((lantern) => {
     const depth = Number(lantern.dataset.d)
     gsap.fromTo(lantern, { y: depth * 200 }, { y: depth * -360, ease: 'none', scrollTrigger: whileHeld })
@@ -41,6 +53,7 @@ const scene = { viewBox: '0 0 1600 1000', 'aria-hidden': 'true' }
       <svg class="sky" v-bind="scene" preserveAspectRatio="xMidYMax slice" v-html="sky" />
       <svg class="lanterns" v-bind="scene" preserveAspectRatio="xMidYMax slice" v-html="lanterns" />
       <svg class="palace" v-bind="scene" preserveAspectRatio="xMidYMax slice" v-html="palace" />
+      <div class="dusk" />
       <svg class="garland" v-bind="scene" preserveAspectRatio="xMidYMin slice" v-html="garland" />
       <div class="words">
         <p class="tagline">
@@ -56,8 +69,14 @@ const scene = { viewBox: '0 0 1600 1000', 'aria-hidden': 'true' }
 
 <style scoped>
 .finale {
-  height: 200svh;
-  background: linear-gradient(transparent 0%, #6b3a2e 30%, #8e5442 56%, #c8936f 82%, #e8c9a0 100%);
+  background: linear-gradient(transparent 0%, #6b3a2e 40%, #8e5442 69%, #c8936f 87%, #e8c9a0 100%);
+}
+
+/* The extra height is the walk to the door, so it only exists when the scene moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .finale {
+    height: 280svh;
+  }
 }
 
 .stage {
@@ -72,6 +91,24 @@ const scene = { viewBox: '0 0 1600 1000', 'aria-hidden': 'true' }
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.palace {
+  /* The couple in the doorway, wherever "slice" puts them on this screen shape. */
+  transform-origin: 50% calc(100% - max(5.5vw, 8.8svh));
+}
+
+/* Smooth on slow phones while moving. Dropped at rest, because a layer kept this way stays blurry once enlarged. */
+.is-moving :is(.sky, .palace, .dusk, .garland) {
+  will-change: transform;
+}
+
+/* Quiets the lit windows once they grow behind the words. */
+.dusk {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(60, 25, 18, 0.88) 38%, transparent 68%);
+  opacity: 0;
 }
 
 .lanterns {

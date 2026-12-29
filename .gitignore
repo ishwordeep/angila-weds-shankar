@@ -2,3 +2,5 @@ node_modules
 dist
 .playwright-cli
 *.log
+# Published without a licence, so it may be used here but not republished.
+.claude/skills/scrollytelling

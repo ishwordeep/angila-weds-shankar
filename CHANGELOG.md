@@ -14,6 +14,7 @@
 
 ### Changed
 
+- The first screen separates into layers while scrolling, and the finale walks up to the couple in the palace doorway.
 - The personal invitation stays closed until its seal is tapped, then opens slowly. It is redesigned around the
   guest's name and the two dates, without a photo, and fits on one phone screen.
 - The gallery turns through three photos in an endless loop, and can still be swiped. The buttons are gone.

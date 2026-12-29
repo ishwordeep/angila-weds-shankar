@@ -2,3 +2,6 @@ dist
 node_modules
 src/assets/art
 package-lock.json
+.claude/skills/*
+!.claude/skills/romantic-writer
+skills-lock.json
