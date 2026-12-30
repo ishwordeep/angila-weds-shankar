@@ -48,6 +48,8 @@ export const wedding = {
       date: { day: 29, month: 'Magh', year: 2083 },
       venueLabel: 'At the groom’s home',
       venue: 'Madhyabindu-6, Baruwa, Nawalpur',
+      // The house has no listing on Google Maps, so the address alone cannot find it.
+      coordinates: '27.579153,84.019750',
     },
   ],
 

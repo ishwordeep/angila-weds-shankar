@@ -76,7 +76,7 @@ useMotion(card, (root) => {
           </div>
         </dl>
         <p class="links">
-          <a class="pill" :href="mapLink(event.venue)" target="_blank" rel="noopener">Open map</a>
+          <a class="pill" :href="mapLink(event.coordinates ?? event.venue)" target="_blank" rel="noopener">Open map</a>
         </p>
         <button ref="returnButton" class="turn turn-back" type="button" aria-label="Turn back" @click="turn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9H15A5 5 0 0 1 15 19H9M8 5L4 9L8 13" /></svg>

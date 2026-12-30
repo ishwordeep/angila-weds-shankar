@@ -19,7 +19,7 @@ The `-text` variants exist because the ornament colours are too faint for small 
 
 ## Type
 
-- Cormorant Garamond: headings, quotes and running lines. Section titles are spaced capitals.
+- Cormorant Garamond: headings and running lines. Section titles are spaced capitals.
 - Jost: labels, dates, buttons and practical details. Never below 12px.
 - Pinyon Script: ampersands, signatures and the guest's name only.
 - Tiro Devanagari Hindi: all Nepali text.
@@ -27,8 +27,8 @@ The `-text` variants exist because the ornament colours are too faint for small 
 ## Shape and layout
 
 - Photos sit in arches; cards have arched tops or notched corners.
-- One centred column on phones. From 820–900px, events and story sit side by side, while the quotes and finale
-  run the full width.
+- One centred column on phones. From 820–900px, events and story sit side by side, while the finale
+  runs the full width.
 
 ## Motion
 

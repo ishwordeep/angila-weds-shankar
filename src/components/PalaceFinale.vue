@@ -57,7 +57,8 @@ const scene = { viewBox: '0 0 1600 1000', 'aria-hidden': 'true' }
       <svg class="garland" v-bind="scene" preserveAspectRatio="xMidYMin slice" v-html="garland" />
       <div class="words">
         <p class="tagline">
-          We have done nothing to deserve this much love. We can only light a fire and ask you to stand near it.
+          We feel incredibly fortunate to be surrounded by so much love. Perhaps all we can do is light a little fire
+          and invite you to share its warmth with us.
         </p>
         <p class="names"><CoupleNames /></p>
         <p class="date">{{ fullDate(wedding.ceremonyDate) }}</p>

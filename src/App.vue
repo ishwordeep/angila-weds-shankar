@@ -8,7 +8,6 @@ import SealedEnvelope from './components/SealedEnvelope.vue'
 import FallingPetals from './components/FallingPetals.vue'
 import HeroPortrait from './components/HeroPortrait.vue'
 import GreetingCard from './components/GreetingCard.vue'
-import QuoteInterlude from './components/QuoteInterlude.vue'
 import LoveStory from './components/LoveStory.vue'
 import CountdownCard from './components/CountdownCard.vue'
 import EventCards from './components/EventCards.vue'
@@ -50,7 +49,6 @@ onMounted(() => document.fonts.ready.then(refreshScrollMotion))
     <main ref="content" tabindex="-1" :inert="!isOpen">
       <HeroPortrait :is-revealed="envelope !== 'sealed'" />
       <GreetingCard />
-      <QuoteInterlude text="I have imagined every other life I could have had. You walk into all of them." has-silk />
       <LoveStory :moments="wedding.story" />
       <CountdownCard :ceremony-at="wedding.ceremonyAt" :ceremony-date="wedding.ceremonyDate" />
       <EventCards :events="wedding.events" />

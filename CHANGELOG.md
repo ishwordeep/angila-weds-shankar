@@ -17,12 +17,12 @@
 ### Changed
 
 - The reception card shows the couple welcoming guests at home, drawn to match the wedding card.
-- New wording for the story, and the quote before the personal invitation is gone.
+- New wording for the story, and no more quotes between the sections.
+- The reception map opens at the exact spot of the house.
 - The story shows the couple's own photos, painted in the style of the first portrait.
 - Dates are shown in the Nepali calendar only, on the site and in the link preview.
 - A personal link puts the guest's name on the sealed envelope.
 - Event cards show the time and place on the front.
-- The quote before the countdown is gone.
 - A shorter footer: only the families and their numbers, which rise into the light of the palace doorway. The music credit is on the mute button and in `credits.txt`.
 - Both days start at 11:00 am, without a timetable or dress code. The reception is at the groom's home in Baruwa.
 - The page ends with both families' real phone numbers, which open the dialler.
