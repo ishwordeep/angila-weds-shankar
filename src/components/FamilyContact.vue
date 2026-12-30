@@ -1,36 +1,50 @@
 <script setup>
-import { wedding } from '../config/wedding.js'
 import { phoneLink } from '../utils/links.js'
 
-defineProps({ person: { type: Object, required: true } })
+defineProps({
+  side: { type: String, required: true },
+  person: { type: Object, required: true },
+})
 </script>
 
 <template>
-  <p class="contact">
-    <span>The {{ person.family }} family</span>
-    <span v-if="wedding.isDraft">{{ person.phone }}</span>
-    <a v-else :href="phoneLink(person.phone)">{{ person.phone }}</a>
-  </p>
+  <div class="family">
+    <p class="side">{{ side }}</p>
+    <h3>{{ person.family }}</h3>
+    <a class="phone" :href="phoneLink(person.phone)">{{ person.phone }}</a>
+  </div>
 </template>
 
 <style scoped>
-.contact {
-  display: flex;
-  flex-wrap: wrap;
+.family {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+.side {
+  font: italic 400 15px/1.3 var(--serif);
+  color: var(--champagne-text);
+}
+
+h3 {
+  margin-bottom: 2px;
+  font-size: 21px;
+  line-height: 1.15;
+  color: var(--ivory);
+}
+
+.phone {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  column-gap: 12px;
-}
-
-a {
-  display: inline-block;
-  padding: 10px 0;
+  min-height: 32px;
   color: inherit;
-  text-underline-offset: 4px;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-a,
-span {
-  white-space: nowrap;
+.phone:hover {
+  color: var(--champagne-text);
 }
 </style>

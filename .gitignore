@@ -4,3 +4,5 @@ dist
 *.log
 # Published without a licence, so it may be used here but not republished.
 .claude/skills/scrollytelling
+# Videos made from the site. Large, and remade when needed.
+brag-output

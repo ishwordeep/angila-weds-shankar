@@ -1,24 +1,28 @@
 // 28 and 29 Magh 2083 in the Nepali calendar.
-const BARAAT_AT = '2027-02-11T17:30:00+05:45'
-const CEREMONY_AT = '2027-02-11T19:41:00+05:45'
-const RECEPTION_AT = '2027-02-12T19:30:00+05:45'
-const CEREMONY_CITY = 'Dhading'
+const WEDDING_AT = '2027-02-11T11:00:00+05:45'
 
 // The only place to edit names, dates, venues and contacts.
 // Every date string, countdown and map link is derived from here.
 export const wedding = {
-  // While true, phone numbers are shown but not callable, so nobody rings a placeholder number.
-  isDraft: true,
-
   // Full address once hosted, e.g. "https://example.com". Needed for the link preview image.
   siteUrl: 'https://angila-weds-shankar.vercel.app',
 
-  bride: { firstName: 'Angila', fullName: 'Angila Kapri', family: 'Kapri', phone: '+977 980-1000000' },
-  groom: { firstName: 'Shankar', fullName: 'Shankar Neupane', family: 'Neupane', phone: '+977 980-2000000' },
+  bride: {
+    firstName: 'Angila',
+    fullName: 'Angila Kapri',
+    family: 'Kapri',
+    phone: '+977 986-1194949',
+  },
+  groom: {
+    firstName: 'Shankar',
+    fullName: 'Shankar Neupane',
+    family: 'Neupane',
+    phone: '+977 986-5431472',
+  },
 
   timeZone: 'Asia/Kathmandu',
-  city: CEREMONY_CITY,
-  ceremonyAt: CEREMONY_AT,
+  city: 'Dhading',
+  ceremonyAt: WEDDING_AT,
 
   // Shown on the invitation when the link carries no guest name.
   defaultGuest: 'Family & Friends',
@@ -28,30 +32,17 @@ export const wedding = {
       id: 'wedding',
       title: 'The Wedding',
       nepaliTitle: 'विवाह',
-      startsAt: BARAAT_AT,
-      invitationTime: { label: 'Pheras at', at: CEREMONY_AT },
-      schedule: [
-        { label: 'Baraat', at: BARAAT_AT },
-        { label: 'Pheras, the auspicious hour', at: CEREMONY_AT },
-        { label: 'Dinner and blessings', at: '2027-02-11T21:00:00+05:45' },
-      ],
-      venue: 'Creek Resort',
-      city: CEREMONY_CITY,
-      attire: 'Traditional',
+      startsAt: WEDDING_AT,
+      venueLabel: 'Venue',
+      venue: 'Creek Resort, Dhading',
     },
     {
       id: 'reception',
       title: 'The Reception',
       nepaliTitle: 'स्वागत समारोह',
-      startsAt: RECEPTION_AT,
-      invitationTime: { label: 'From', at: RECEPTION_AT },
-      schedule: [
-        { label: 'An evening of lights', at: RECEPTION_AT },
-        { label: 'Dinner and dancing', at: '2027-02-12T20:30:00+05:45' },
-      ],
-      venue: 'The Mirror Pavilion',
-      city: 'Kathmandu',
-      attire: 'Festive formal',
+      startsAt: '2027-02-12T11:00:00+05:45',
+      venueLabel: 'At the groom’s home',
+      venue: 'Madhyabindu-6, Baruwa, Nawalparasi',
     },
   ],
 

@@ -16,6 +16,9 @@
 
 ### Changed
 
+- A shorter footer: only the families and their numbers, which rise into the light of the palace doorway. The music credit is on the mute button and in `credits.txt`.
+- Both days start at 11:00 am, without a timetable or dress code. The reception is at the groom's home in Baruwa.
+- The page ends with both families' real phone numbers, which open the dialler.
 - The "Add to calendar" button is gone.
 - The first screen separates into layers while scrolling, and the finale walks up to the couple in the palace doorway.
 - The personal invitation stays closed until its seal is tapped, then opens slowly. It is redesigned around the
@@ -23,7 +26,7 @@
 - The photo gallery is gone.
 - Event cards turn with a small wax seal instead of a "See details" button.
 - Removed the sample notes, the envelope's dedication and the event cards' hint.
-- Wedding venue is Creek Resort, Dhading. Each event now has its own city for its map and calendar links.
+- Wedding venue is Creek Resort, Dhading. Each event now has its own map link.
 - Wedding on 28 Magh 2083 (11 February 2027), reception on 29 Magh (12 February 2027).
 - All wording rewritten in the `romantic-writer` voice. Original lines replace the literary quotes.
 - The couple's names stack on two lines under the portrait, with the reference's sizes and spacing.

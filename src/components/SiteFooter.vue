@@ -1,66 +1,84 @@
 <script setup>
+import { ref } from 'vue'
 import { wedding } from '../config/wedding.js'
-import { prefersReducedMotion } from '../composables/useMotion.js'
+import { gsap, useMotion } from '../composables/useMotion.js'
 import FamilyContact from './FamilyContact.vue'
 
-const isStill = defineModel('isStill', { type: Boolean, required: true })
+const footer = ref(null)
 
-function backToTop() {
-  scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' })
-}
+useMotion(footer, (root) => {
+  // Ends exactly where the page does, so everything is at rest on the last pixel.
+  const whileEntering = { trigger: root, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 }
+
+  gsap.fromTo('.content', { y: 70 }, { y: 0, ease: 'none', scrollTrigger: whileEntering })
+  gsap.fromTo(
+    '.doorlight',
+    { scale: 0.3, opacity: 0 },
+    { scale: 1, opacity: 1, ease: 'none', scrollTrigger: whileEntering },
+  )
+  gsap.from('h2, .family', {
+    opacity: 0,
+    stagger: 0.25,
+    duration: 1.3,
+    ease: 'power2.out',
+    scrollTrigger: { trigger: root, start: 'top bottom-=60' },
+  })
+})
 </script>
 
 <template>
-  <footer>
-    <h2>Two families, one open door</h2>
-    <FamilyContact :person="wedding.bride" />
-    <FamilyContact :person="wedding.groom" />
-    <div class="actions">
-      <button class="pill" type="button" @click="backToTop">Back to the beginning</button>
-      <button class="pill" type="button" :aria-pressed="isStill" @click="isStill = !isStill">Pause motion</button>
+  <footer ref="footer">
+    <div class="doorlight" />
+    <div class="content">
+      <h2>Two families, one open door</h2>
+      <div class="families">
+        <FamilyContact side="The bride’s family" :person="wedding.bride" />
+        <FamilyContact side="The groom’s family" :person="wedding.groom" />
+      </div>
     </div>
-    <p class="credit">
-      Music: <a href="https://incompetech.com" target="_blank" rel="noopener">“Canon in D for Two Harps”</a> by Kevin
-      MacLeod, edited,
-      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
-    </p>
   </footer>
 </template>
 
 <style scoped>
 footer {
   position: relative;
-  /* Room at the end for the music button, which floats over the corner. */
-  padding: 48px 22px calc(76px + env(safe-area-inset-bottom));
-  background: var(--deep);
+  padding: 28px 16px calc(22px + env(safe-area-inset-bottom));
+  overflow: hidden;
+  /* Starts in the colour of the palace ground, so the finale has no visible edge. */
+  background: linear-gradient(#3e1f18, var(--deep));
   color: var(--greige);
 }
 
+.content {
+  position: relative;
+}
+
+/* Light from the palace doorway. Fades out before every side, or it would draw an edge under the palace. */
+.doorlight {
+  position: absolute;
+  inset: 0;
+  width: min(100%, 640px);
+  margin: 0 auto;
+  background: radial-gradient(closest-side, rgba(232, 160, 110, 0.2), transparent);
+}
+
+/* On narrow screens the floating music button would cover the groom's number. */
+@media (max-width: 599px) {
+  footer {
+    padding-bottom: calc(54px + env(safe-area-inset-bottom));
+  }
+}
+
 h2 {
-  margin-bottom: 8px;
-  font-size: 26px;
+  font-size: clamp(22px, 6vw, 26px);
+  line-height: 1.1;
   color: var(--champagne-text);
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
+.families {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 180px));
   justify-content: center;
-  gap: 10px;
-  margin-top: 24px;
-}
-
-.credit {
-  margin-top: 26px;
-  font-size: 13px;
-}
-
-.credit a {
-  color: inherit;
-  text-underline-offset: 3px;
-}
-
-.pill[aria-pressed='true'] {
-  background-color: rgba(217, 177, 142, 0.22);
+  margin-top: 14px;
 }
 </style>

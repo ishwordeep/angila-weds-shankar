@@ -9,6 +9,7 @@ const { isPlaying, toggle } = useMusic()
   <button
     class="music"
     type="button"
+    title="Music: “Canon in D for Two Harps” by Kevin MacLeod, CC BY 4.0"
     :aria-label="isPlaying ? 'Mute the music' : 'Play the music'"
     @click.stop="toggle"
     @touchend.stop

@@ -3,7 +3,7 @@ import { nextTick, ref } from 'vue'
 import { gsap, useMotion } from '../composables/useMotion.js'
 import { longDate, time, weekday } from '../utils/dates.js'
 import WaxSeal from './WaxSeal.vue'
-import { mapLink, venueAddress } from '../utils/links.js'
+import { mapLink } from '../utils/links.js'
 
 const props = defineProps({
   event: { type: Object, required: true },
@@ -62,21 +62,17 @@ useMotion(card, (root) => {
       <div class="face back" :inert="!isTurned">
         <h3>{{ event.title }}</h3>
         <dl>
-          <div v-for="item in event.schedule" :key="item.label">
-            <dt>{{ item.label }}</dt>
-            <dd>{{ time(item.at) }}</dd>
+          <div>
+            <dt>Starts at</dt>
+            <dd>{{ time(event.startsAt) }}</dd>
           </div>
           <div>
-            <dt>Venue</dt>
-            <dd>{{ venueAddress(event) }}</dd>
-          </div>
-          <div>
-            <dt>Attire</dt>
-            <dd>{{ event.attire }}</dd>
+            <dt>{{ event.venueLabel }}</dt>
+            <dd>{{ event.venue }}</dd>
           </div>
         </dl>
         <p class="links">
-          <a class="pill" :href="mapLink(event)" target="_blank" rel="noopener">Open map</a>
+          <a class="pill" :href="mapLink(event.venue)" target="_blank" rel="noopener">Open map</a>
         </p>
         <button ref="returnButton" class="turn turn-back" type="button" aria-label="Turn back" @click="turn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9H15A5 5 0 0 1 15 19H9M8 5L4 9L8 13" /></svg>

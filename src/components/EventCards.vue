@@ -11,7 +11,7 @@ const artwork = { wedding: weddingArt, reception: receptionArt }
 
 <template>
   <section class="section">
-    <SectionHeading title="Two evenings" nepali-title="विवाह · स्वागत समारोह" />
+    <SectionHeading title="Two days" nepali-title="विवाह · स्वागत समारोह" />
     <div class="cards">
       <EventCard
         v-for="(event, index) in events"

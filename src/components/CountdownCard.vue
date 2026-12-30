@@ -43,9 +43,9 @@ useMotion(countdown, (root) => {
           <span class="label accent">{{ unit.label }}</span>
         </div>
       </div>
-      <p v-if="isOver" class="celebration">The fire has heard our vows. Thank you for being there to hear them too.</p>
+      <p v-if="isOver" class="celebration">The day came, and we stopped counting. Thank you for being part of it.</p>
       <p v-else class="label accent until">
-        until we circle the fire<br />{{ time(ceremonyAt) }} · {{ longDate(ceremonyAt) }}
+        until it all begins<br />{{ time(ceremonyAt) }} · {{ longDate(ceremonyAt) }}
       </p>
     </PaperCard>
   </div>

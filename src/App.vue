@@ -18,7 +18,6 @@ import MusicButton from './components/MusicButton.vue'
 import SiteFooter from './components/SiteFooter.vue'
 
 const envelope = ref('sealed') // sealed → opening → open
-const isStill = ref(false)
 const content = ref(null)
 const { play: startMusic } = useMusic()
 const isOpen = computed(() => envelope.value === 'open')
@@ -42,7 +41,7 @@ onMounted(() => document.fonts.ready.then(refreshScrollMotion))
 </script>
 
 <template>
-  <div :class="{ 'is-still': isStill }">
+  <div>
     <SvgSymbols />
     <SealedEnvelope v-if="!isOpen" @opening="beginOpening" @opened="revealInvitation" />
     <FallingPetals v-if="isOpen" />
@@ -64,7 +63,7 @@ onMounted(() => document.fonts.ready.then(refreshScrollMotion))
       />
       <PersonalInvitation />
       <PalaceFinale />
-      <SiteFooter v-model:is-still="isStill" />
+      <SiteFooter />
     </main>
   </div>
 </template>

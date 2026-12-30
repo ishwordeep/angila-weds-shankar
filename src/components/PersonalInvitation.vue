@@ -92,7 +92,7 @@ onUnmounted(() => opening?.kill())
             <span class="devanagari accent" lang="ne">{{ event.nepaliTitle }}</span>
             <b class="number">{{ dayOfMonth(event.startsAt) }}</b>
             <span class="when">{{ monthName(event.startsAt) }} · {{ weekday(event.startsAt) }}</span>
-            <span>{{ event.invitationTime.label }} {{ time(event.invitationTime.at) }}</span>
+            <span>From {{ time(event.startsAt) }}</span>
           </div>
         </div>
         <p class="from">

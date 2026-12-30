@@ -38,7 +38,7 @@ The `-text` variants exist because the ornament colours are too faint for small 
   Move a child instead.
 - Photos arrive once and settle. They are not tied to the scrollbar, which would leave them half-faded mid-scroll.
 - Petals stay behind the content. The three large, blurred ones on the first screen pass in front, but only at the edges.
-- Depth is for the first screen and the finale only. Far layers lag behind the scroll, near ones run ahead, and a lower
+- Depth is for the first screen, the finale and the footer that follows it. Far layers lag behind the scroll, near ones run ahead, and a lower
   layer lags at least as much as the one above it so they never overlap.
 - Lamps (`DiyaRow`) light one by one, once, and each story chapter has more of them than the last.
 - Music starts with the tap that opens the envelope and can always be muted from the corner button.

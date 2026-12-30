@@ -16,14 +16,13 @@ The countdown, map links and link preview follow from it.
 
 Before sending the link to guests:
 
-1. Replace the sample names, times, venues and phone numbers.
-2. Set `isDraft` to `false`. This makes the phone numbers callable. The page itself does not warn about samples.
-3. Set `siteUrl` to the hosted address, so chat apps can show the preview photo.
+1. Check the names, times, venues and phone numbers.
+2. Set `siteUrl` to the hosted address, so chat apps can show the preview photo.
 
 `public/img/link-preview.jpg` is the picture chat apps show with the link. The names and date are part of the image, so
 remake it if they change.
 
-The music is `public/audio/music.mp3`. To use another track, replace the file and the credit in `SiteFooter.vue`. Make the
+The music is `public/audio/music.mp3`. To use another track, replace the file and the credit in `MusicButton.vue` and `public/credits.txt`. Make the
 file itself quiet (about -32 LUFS), because iPhones ignore the volume a page asks for.
 
 Photos are in `public/img`. Keep the file names, or update the paths in the config, `HeroPortrait.vue`
