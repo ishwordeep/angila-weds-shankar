@@ -55,14 +55,17 @@ export const wedding = {
 
   story: [
     {
-      photo: { src: 'img/story-met.jpg', alt: 'Angila holding roses beside Shankar, painted in oils' },
+      photo: {
+        src: 'img/story-met.jpg',
+        alt: 'Shankar and Angila years ago, standing side by side and smiling, in watercolour',
+      },
       caption: 'a secret, shared',
       nepaliTitle: 'पहिलो भेट',
       title: 'We met',
       text: 'It looked like any other day, and it was the last ordinary one.',
     },
     {
-      photo: { src: 'img/story-fell.jpg', alt: 'Angila and Shankar in each other’s arms by the sea, painted in oils' },
+      photo: { src: 'img/story-fell.jpg', alt: 'Angila and Shankar in each other’s arms, in watercolour' },
       caption: 'nowhere else to be',
       nepaliTitle: 'माया',
       title: 'We fell',
@@ -71,7 +74,7 @@ export const wedding = {
     {
       photo: {
         src: 'img/story-promise.jpg',
-        alt: 'Angila and Shankar laughing together by a harbour bridge, painted in oils',
+        alt: 'Shankar carrying Angila on his back, both laughing, in watercolour',
       },
       caption: 'already a yes',
       nepaliTitle: 'वचन',

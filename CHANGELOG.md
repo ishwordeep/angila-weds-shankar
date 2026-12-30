@@ -19,7 +19,7 @@
 - The reception card shows the couple welcoming guests at home, drawn to match the wedding card.
 - New wording for the story, and no more quotes between the sections.
 - The reception map opens at the exact spot of the house.
-- The story shows the couple's own photos, painted in the style of the first portrait.
+- Watercolour illustrations of the couple on the first screen, in the story and in the link preview, toned to the site's colours.
 - Dates are shown in the Nepali calendar only, on the site and in the link preview.
 - A personal link puts the guest's name on the sealed envelope.
 - Event cards show the time and place on the front.
