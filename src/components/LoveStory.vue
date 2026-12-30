@@ -2,10 +2,17 @@
 import { ref } from 'vue'
 import { gsap, useMotion } from '../composables/useMotion.js'
 import DiyaRow from './DiyaRow.vue'
-import ParallaxPhoto from './ParallaxPhoto.vue'
 import SectionHeading from './SectionHeading.vue'
 
 defineProps({ moments: { type: Array, required: true } })
+
+// Loose, uneven shapes behind each picture. Every chapter pairs two others than the one its picture is cut to.
+const SHAPES = [
+  'M120 84C176 50 250 78 286 118C326 160 338 210 318 262C302 306 322 344 270 380C214 414 150 386 100 396C44 404 8 352 16 292C22 248 2 214 22 164C38 122 78 108 120 84Z',
+  'M96 96C146 60 196 84 246 76C306 68 340 130 328 188C320 232 344 270 318 322C292 376 232 372 184 396C130 420 62 396 34 342C10 296 30 258 14 210C0 160 48 130 96 96Z',
+  'M152 72C214 56 240 96 290 120C340 146 330 210 326 256C322 312 310 372 248 390C196 404 162 380 110 390C52 398 14 350 18 296C22 250 -2 214 20 168C46 116 92 88 152 72Z',
+]
+const shapeBehind = (index, step) => SHAPES[(index + step) % SHAPES.length]
 
 const story = ref(null)
 
@@ -13,7 +20,7 @@ useMotion(story, () => {
   gsap.utils.toArray('.moment').forEach((moment, index) => {
     const lean = index % 2 ? -1 : 1
     const find = gsap.utils.selector(moment)
-    // `moment` itself never moves, so the trigger is measured where the photo will rest.
+    // `moment` itself never moves, so the trigger is measured where the picture will rest.
     gsap
       .timeline({
         // Side by side on wide screens, the photos are laid down one after another.
@@ -21,13 +28,13 @@ useMotion(story, () => {
         defaults: { ease: 'power3.out' },
         scrollTrigger: { trigger: moment, start: 'top 85%' },
       })
-      .fromTo(
-        find('.polaroid'),
-        { rotateX: 16, rotateZ: -4 * lean, y: 60, opacity: 0, transformPerspective: 1100 },
-        { rotateX: 0, rotateZ: 1.5 * lean, y: 0, opacity: 1, duration: 1.2 },
+      .from(find('.wash'), { scale: 0.7, opacity: 0, rotation: -30 * lean, transformOrigin: '50% 50%', duration: 1.5 })
+      .from(
+        find('.thread'),
+        { scale: 0.85, opacity: 0, rotation: 24 * lean, transformOrigin: '50% 50%', duration: 1.7 },
+        0.1,
       )
-      // The picture develops on its paper, like a real polaroid.
-      .from(find('img'), { opacity: 0, duration: 1.4, ease: 'power1.inOut' }, 0.15)
+      .from(find('img'), { opacity: 0, y: 46, duration: 1.3 }, 0.25)
       .from(find('.words > *'), { opacity: 0, y: 20, stagger: 0.1, duration: 0.9 }, 0.45)
   })
 })
@@ -38,8 +45,14 @@ useMotion(story, () => {
     <SectionHeading title="How we became us" tagline="a love story, told slowly" />
     <div class="moments">
       <article v-for="(moment, index) in moments" :key="moment.title" class="moment">
-        <figure class="polaroid">
-          <ParallaxPhoto class="photo" v-bind="moment.photo" />
+        <figure>
+          <div class="picture">
+            <svg viewBox="-14 20 368 410" aria-hidden="true">
+              <g class="tilt-wash"><path class="wash" :d="shapeBehind(index, 1)" /></g>
+              <g class="tilt-thread"><path class="thread" :d="shapeBehind(index, 2)" /></g>
+            </svg>
+            <img v-bind="moment.photo" width="880" height="980" loading="lazy" />
+          </div>
           <figcaption>{{ moment.caption }}</figcaption>
         </figure>
         <div class="words">
@@ -75,30 +88,68 @@ useMotion(story, () => {
   padding-top: 18px;
 }
 
-.polaroid {
+figure {
   margin: 0;
-  padding: 12px 12px 10px;
-  background: var(--paper);
-  box-shadow: 0 34px 60px -24px rgba(20, 6, 3, 0.75);
 }
 
-.photo {
-  aspect-ratio: 4/5;
-  border-radius: 160px 160px 2px 2px;
+.picture {
+  position: relative;
+  /* The heads and hands reach out of the shape, so nothing here is clipped. */
+  aspect-ratio: 368/410;
 }
 
-.photo::after {
-  content: '';
+.picture svg,
+img {
   position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 154px 154px 0 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.picture svg {
+  overflow: visible;
+}
+
+img {
+  filter: drop-shadow(0 16px 18px rgba(20, 6, 3, 0.34));
+}
+
+.tilt-wash,
+.tilt-thread {
+  transform-origin: 170px 236px;
+}
+
+.tilt-wash {
+  transform: translate(9px, 9px) rotate(22deg) scale(1.03);
+}
+
+.tilt-thread {
+  transform: rotate(-16deg) scale(1.08);
+}
+
+.moment:nth-child(even) .tilt-wash {
+  transform: translate(-9px, 9px) rotate(-26deg) scale(1.03);
+}
+
+.moment:nth-child(even) .tilt-thread {
+  transform: rotate(18deg) scale(1.08);
+}
+
+.wash {
+  fill: var(--terracotta);
+  opacity: 0.8;
+}
+
+.thread {
+  fill: none;
+  stroke: var(--champagne);
+  stroke-width: 1.2;
 }
 
 figcaption {
-  margin-top: 6px;
-  font: italic 400 19px var(--serif);
-  color: var(--brown);
+  margin-top: 14px;
+  font: italic 400 20px var(--serif);
+  color: var(--champagne-text);
 }
 
 .nepali {

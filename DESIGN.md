@@ -26,7 +26,9 @@ The `-text` variants exist because the ornament colours are too faint for small 
 
 ## Shape and layout
 
-- Photos sit in arches; cards have arched tops or notched corners.
+- The portrait sits in an arch; cards have arched tops or notched corners.
+- Story pictures are cut to loose, uneven shapes, and the couple reaches out over the edge. The shape is part of the
+  picture file, with a terracotta shape and a champagne line behind it in `LoveStory`.
 - One centred column on phones. From 820–900px, events and story sit side by side, while the finale
   runs the full width.
 

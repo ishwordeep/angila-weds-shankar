@@ -16,6 +16,7 @@
 
 ### Changed
 
+- The story pictures sit in loose, uneven shapes that the couple steps out of, instead of white frames.
 - The reception card shows the couple welcoming guests at home, drawn to match the wedding card.
 - New wording for the story, and no more quotes between the sections.
 - The reception map opens at the exact spot of the house.

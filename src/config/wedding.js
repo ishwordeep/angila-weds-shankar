@@ -56,7 +56,7 @@ export const wedding = {
   story: [
     {
       photo: {
-        src: 'img/story-met.jpg',
+        src: 'img/story-met.webp',
         alt: 'Shankar and Angila years ago, standing side by side and smiling, in watercolour',
       },
       caption: 'a secret, shared',
@@ -66,7 +66,7 @@ export const wedding = {
     },
     {
       photo: {
-        src: 'img/story-fell.jpg',
+        src: 'img/story-fell.webp',
         alt: 'Angila and Shankar on a mountain top with their arms wide open, in watercolour',
       },
       caption: 'nowhere else to be',
@@ -76,7 +76,7 @@ export const wedding = {
     },
     {
       photo: {
-        src: 'img/story-promise.jpg',
+        src: 'img/story-promise.webp',
         alt: 'Shankar carrying Angila on his back, both laughing, in watercolour',
       },
       caption: 'already a yes',
