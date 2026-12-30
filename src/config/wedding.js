@@ -11,13 +11,13 @@ export const wedding = {
 
   bride: {
     firstName: 'Angila',
-    fullName: 'Angila Kapri',
+    fullName: 'Dr. Angila Kapri',
     family: 'Kapri',
     phone: '+977 986-1194949',
   },
   groom: {
     firstName: 'Shankar',
-    fullName: 'Shankar Neupane',
+    fullName: 'Er. Shankar Neupane',
     family: 'Neupane',
     phone: '+977 986-5431472',
   },

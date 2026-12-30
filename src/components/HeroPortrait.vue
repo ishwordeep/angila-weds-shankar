@@ -69,7 +69,9 @@ watch(
     </div>
     <div class="layer names" data-lag="0.26">
       <h1><CoupleNames /></h1>
-      <p class="label full-names" translate="no">{{ wedding.bride.fullName }} · {{ wedding.groom.fullName }}</p>
+      <p class="label full-names" translate="no">
+        <span>{{ wedding.bride.fullName }}</span> · <span>{{ wedding.groom.fullName }}</span>
+      </p>
       <p class="date">{{ fullDate(wedding.ceremonyDate) }}</p>
       <p class="label scroll-hint">Scroll down</p>
     </div>
@@ -194,6 +196,11 @@ h1 :deep(.groom) {
   margin-top: 10px;
   letter-spacing: 0.16em;
   color: var(--greige);
+}
+
+/* A narrow phone breaks the line between the two names, never after a title. */
+.full-names span {
+  white-space: nowrap;
 }
 
 .date {

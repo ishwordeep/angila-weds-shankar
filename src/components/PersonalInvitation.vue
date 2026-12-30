@@ -74,7 +74,7 @@ onUnmounted(() => opening?.kill())
       <article ref="card" class="card" tabindex="-1" :inert="!isOpen">
         <header>
           <GaneshaMark class="ganesha" />
-          <p class="devanagari accent" lang="ne">॥ सादर निमन्त्रण ॥</p>
+          <p class="devanagari accent" lang="ne">॥ सादर निमन्त्रणा ॥</p>
         </header>
         <div class="addressee">
           <MandalaMark class="halo" />
