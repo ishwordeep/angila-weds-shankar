@@ -65,7 +65,10 @@ export const wedding = {
       text: 'It looked like any other day, and it was the last ordinary one.',
     },
     {
-      photo: { src: 'img/story-fell.jpg', alt: 'Angila and Shankar in each other’s arms, in watercolour' },
+      photo: {
+        src: 'img/story-fell.jpg',
+        alt: 'Angila and Shankar on a mountain top with their arms wide open, in watercolour',
+      },
       caption: 'nowhere else to be',
       nepaliTitle: 'माया',
       title: 'We fell',
