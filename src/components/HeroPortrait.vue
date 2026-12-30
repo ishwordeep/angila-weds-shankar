@@ -1,7 +1,7 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { wedding } from '../config/wedding.js'
-import { dottedDate } from '../utils/dates.js'
+import { fullDate } from '../utils/dates.js'
 import { gsap, prefersReducedMotion, useMotion } from '../composables/useMotion.js'
 import CoupleNames from './CoupleNames.vue'
 import GaneshaMark from './GaneshaMark.vue'
@@ -70,7 +70,7 @@ watch(
     <div class="layer names" data-lag="0.26">
       <h1><CoupleNames /></h1>
       <p class="label full-names" translate="no">{{ wedding.bride.fullName }} · {{ wedding.groom.fullName }}</p>
-      <p class="date">{{ dottedDate(wedding.ceremonyAt) }}</p>
+      <p class="date">{{ fullDate(wedding.ceremonyDate) }}</p>
       <p class="label scroll-hint">Scroll down</p>
     </div>
     <div class="near-petals" aria-hidden="true">

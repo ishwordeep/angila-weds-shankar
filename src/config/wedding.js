@@ -1,8 +1,10 @@
-// 28 and 29 Magh 2083 in the Nepali calendar.
+// Guests only see the Nepali date. The clock time beside it drives the countdown, the hour and the weekday,
+// because browsers cannot convert to the Nepali calendar. Change both together.
 const WEDDING_AT = '2027-02-11T11:00:00+05:45'
+const WEDDING_DATE = { day: 28, month: 'Magh', year: 2083 }
 
 // The only place to edit names, dates, venues and contacts.
-// Every date string, countdown and map link is derived from here.
+// Every countdown and map link is derived from here.
 export const wedding = {
   // Full address once hosted, e.g. "https://example.com". Needed for the link preview image.
   siteUrl: 'https://angila-weds-shankar.vercel.app',
@@ -23,6 +25,7 @@ export const wedding = {
   timeZone: 'Asia/Kathmandu',
   city: 'Dhading',
   ceremonyAt: WEDDING_AT,
+  ceremonyDate: WEDDING_DATE,
 
   // Shown on the invitation when the link carries no guest name.
   defaultGuest: 'Family & Friends',
@@ -33,6 +36,7 @@ export const wedding = {
       title: 'The Wedding',
       nepaliTitle: 'विवाह',
       startsAt: WEDDING_AT,
+      date: WEDDING_DATE,
       venueLabel: 'Venue',
       venue: 'Creek Resort, Dhading',
     },
@@ -41,6 +45,7 @@ export const wedding = {
       title: 'The Reception',
       nepaliTitle: 'स्वागत समारोह',
       startsAt: '2027-02-12T11:00:00+05:45',
+      date: { day: 29, month: 'Magh', year: 2083 },
       venueLabel: 'At the groom’s home',
       venue: 'Madhyabindu-6, Baruwa, Nawalparasi',
     },
@@ -48,21 +53,24 @@ export const wedding = {
 
   story: [
     {
-      photo: { src: 'img/couple-close.jpg', alt: 'The couple, forehead to forehead' },
+      photo: { src: 'img/story-met.jpg', alt: 'Angila holding roses beside Shankar, painted in oils' },
       caption: 'a secret, shared',
       nepaliTitle: 'पहिलो भेट',
       title: 'We met',
       text: 'Nobody rang a bell. It looked like any other day, and it was the last ordinary one.',
     },
     {
-      photo: { src: 'img/couple-paint.jpg', alt: 'The couple in wedding dress, painted in warm colours' },
+      photo: { src: 'img/story-fell.jpg', alt: 'Angila and Shankar in each other’s arms by the sea, painted in oils' },
       caption: 'nowhere else to be',
       nepaliTitle: 'माया',
       title: 'We fell',
       text: 'The way evening enters a house: no one sees it happen, and then every lamp is lit.',
     },
     {
-      photo: { src: 'img/bride.jpg', alt: 'The bride smiling in profile' },
+      photo: {
+        src: 'img/story-promise.jpg',
+        alt: 'Angila and Shankar laughing together by a harbour bridge, painted in oils',
+      },
       caption: 'already a yes',
       nepaliTitle: 'वचन',
       title: 'We promised',

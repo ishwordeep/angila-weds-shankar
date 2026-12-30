@@ -1,6 +1,7 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { wedding } from '../config/wedding.js'
+import { useGuestName } from '../composables/useGuestName.js'
 import { gsap, prefersReducedMotion } from '../composables/useMotion.js'
 import seal from '../assets/art/seal.svg?raw'
 import MandalaMark from './MandalaMark.vue'
@@ -15,7 +16,13 @@ const dust = Array.from({ length: GOLD_DUST_COUNT }, () => ({
   animationDelay: `${-Math.random() * 12}s`,
 }))
 
+const guestName = useGuestName()
 const envelope = ref(null)
+
+const label = computed(() => {
+  const invitation = `Open the invitation of ${wedding.bride.firstName} and ${wedding.groom.firstName}`
+  return guestName.value ? `${invitation}, sealed for ${guestName.value}` : invitation
+})
 
 let isOpening = false
 let timeline
@@ -73,7 +80,7 @@ onUnmounted(() => {
     ref="envelope"
     class="envelope"
     type="button"
-    :aria-label="`Open the invitation of ${wedding.bride.firstName} and ${wedding.groom.firstName}`"
+    :aria-label="label"
     @click="open"
     @wheel.passive="open"
     @pointermove.passive="followPointer"
@@ -91,7 +98,13 @@ onUnmounted(() => {
     <span class="ribbon ribbon-left"><span class="shine" /></span>
     <span class="ribbon ribbon-right"><span class="shine" /></span>
     <span class="seal"><svg viewBox="-38 -38 76 76" aria-hidden="true" v-html="seal" /></span>
-    <span class="label prompt fades">Tap to open</span>
+    <span class="below fades">
+      <template v-if="guestName">
+        <span class="sealed-for">sealed for</span>
+        <span class="guest" translate="no" :style="{ '--name-length': guestName.length }">{{ guestName }}</span>
+      </template>
+      <span class="label prompt">Tap to open</span>
+    </span>
   </button>
 </template>
 
@@ -302,10 +315,27 @@ onUnmounted(() => {
   opacity: 0;
 }
 
-.prompt {
+.below {
   top: calc(var(--middle) + var(--seal-size) / 2 + 34px);
-  left: 24px;
-  right: 24px;
+  left: 32px;
+  right: 32px;
+  display: grid;
+}
+
+.sealed-for {
+  font: italic 400 19px/1.2 var(--serif);
+  color: var(--champagne-text);
+}
+
+.guest {
+  margin: 6px 0 20px;
+  /* Shrinks for long names, so the prompt below stays inside the frame on small phones. */
+  font: 400 clamp(24px, calc(10vw - var(--name-length) * 0.2px), 52px) / 1.3 var(--script);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.prompt {
   font-weight: 400;
   letter-spacing: 0.22em;
 }

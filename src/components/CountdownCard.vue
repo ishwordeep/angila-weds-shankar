@@ -2,11 +2,14 @@
 import { ref } from 'vue'
 import { useCountdown } from '../composables/useCountdown.js'
 import { gsap, useMotion } from '../composables/useMotion.js'
-import { longDate, time } from '../utils/dates.js'
+import { fullDate, time } from '../utils/dates.js'
 import mandala from '../assets/art/countdown-mandala.svg?raw'
 import PaperCard from './PaperCard.vue'
 
-const props = defineProps({ ceremonyAt: { type: String, required: true } })
+const props = defineProps({
+  ceremonyAt: { type: String, required: true },
+  ceremonyDate: { type: Object, required: true },
+})
 
 const { units, isOver } = useCountdown(props.ceremonyAt)
 const countdown = ref(null)
@@ -45,7 +48,7 @@ useMotion(countdown, (root) => {
       </div>
       <p v-if="isOver" class="celebration">The day came, and we stopped counting. Thank you for being part of it.</p>
       <p v-else class="label accent until">
-        until it all begins<br />{{ time(ceremonyAt) }} · {{ longDate(ceremonyAt) }}
+        until it all begins<br />{{ time(ceremonyAt) }} · {{ fullDate(ceremonyDate) }}
       </p>
     </PaperCard>
   </div>

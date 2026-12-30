@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { wedding } from '../config/wedding.js'
 import { gsap, useMotion } from '../composables/useMotion.js'
-import { dottedDate } from '../utils/dates.js'
+import { fullDate } from '../utils/dates.js'
 import sky from '../assets/art/finale-sky.svg?raw'
 import lanterns from '../assets/art/finale-lanterns.svg?raw'
 import palace from '../assets/art/finale-palace.svg?raw'
@@ -60,7 +60,7 @@ const scene = { viewBox: '0 0 1600 1000', 'aria-hidden': 'true' }
           We have done nothing to deserve this much love. We can only light a fire and ask you to stand near it.
         </p>
         <p class="names"><CoupleNames /></p>
-        <p class="date">{{ dottedDate(wedding.ceremonyAt) }}</p>
+        <p class="date">{{ fullDate(wedding.ceremonyDate) }}</p>
         <p class="devanagari" lang="ne">शुभ विवाह</p>
       </div>
     </div>

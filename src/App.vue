@@ -52,10 +52,7 @@ onMounted(() => document.fonts.ready.then(refreshScrollMotion))
       <GreetingCard />
       <QuoteInterlude text="I have imagined every other life I could have had. You walk into all of them." has-silk />
       <LoveStory :moments="wedding.story" />
-      <QuoteInterlude
-        text="I have quarrelled with every clock I own. They offer me minutes, and I asked for a lifetime with you."
-      />
-      <CountdownCard :ceremony-at="wedding.ceremonyAt" />
+      <CountdownCard :ceremony-at="wedding.ceremonyAt" :ceremony-date="wedding.ceremonyDate" />
       <EventCards :events="wedding.events" />
       <QuoteInterlude
         text="In time we will lose our glasses, our keys and most of our arguments. Never each other."

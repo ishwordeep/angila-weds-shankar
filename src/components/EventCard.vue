@@ -1,7 +1,7 @@
 <script setup>
 import { nextTick, ref } from 'vue'
 import { gsap, useMotion } from '../composables/useMotion.js'
-import { longDate, time, weekday } from '../utils/dates.js'
+import { fullDate, time, weekday } from '../utils/dates.js'
 import WaxSeal from './WaxSeal.vue'
 import { mapLink } from '../utils/links.js'
 
@@ -47,7 +47,11 @@ useMotion(card, (root) => {
         <svg class="artwork" viewBox="0 0 300 250" aria-hidden="true" v-html="artwork" />
         <p class="devanagari nepali" lang="ne">{{ event.nepaliTitle }}</p>
         <h3>{{ event.title }}</h3>
-        <p>{{ weekday(event.startsAt) }} · {{ longDate(event.startsAt) }}</p>
+        <div class="facts">
+          <p>{{ weekday(event.startsAt) }} · {{ fullDate(event.date) }}</p>
+          <p>{{ time(event.startsAt) }}</p>
+          <p class="place">{{ event.venue }}</p>
+        </div>
         <button ref="detailsButton" class="turn" type="button" @click="turn">
           <WaxSeal class="turn-seal">
             <svg class="lotus" viewBox="56 1 48 28" aria-hidden="true">
@@ -55,7 +59,7 @@ useMotion(card, (root) => {
               <path d="M80 27C70 25 62 19 58 11C70 11 77 18 80 27ZM80 27C90 25 98 19 102 11C90 11 83 18 80 27Z" />
             </svg>
           </WaxSeal>
-          <span class="turn-hint">time &amp; venue</span>
+          <span class="turn-hint">find the way</span>
         </button>
       </div>
 
@@ -140,6 +144,16 @@ useMotion(card, (root) => {
 
 h3 {
   font-size: clamp(38px, 11vw, 50px);
+}
+
+.facts {
+  padding: 0 20px;
+  text-wrap: balance;
+}
+
+.place {
+  font: italic 400 19px/1.35 var(--serif);
+  color: var(--terracotta-text);
 }
 
 .turn {

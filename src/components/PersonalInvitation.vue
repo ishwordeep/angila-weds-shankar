@@ -3,7 +3,7 @@ import { computed, nextTick, onUnmounted, ref } from 'vue'
 import { wedding } from '../config/wedding.js'
 import { useGuestName } from '../composables/useGuestName.js'
 import { gsap, prefersReducedMotion } from '../composables/useMotion.js'
-import { dayOfMonth, monthName, time, weekday } from '../utils/dates.js'
+import { time, weekday } from '../utils/dates.js'
 import BeadSwag from './BeadSwag.vue'
 import GaneshaMark from './GaneshaMark.vue'
 import MandalaMark from './MandalaMark.vue'
@@ -90,8 +90,8 @@ onUnmounted(() => opening?.kill())
         <div class="days">
           <div v-for="event in wedding.events" :key="event.id" class="day">
             <span class="devanagari accent" lang="ne">{{ event.nepaliTitle }}</span>
-            <b class="number">{{ dayOfMonth(event.startsAt) }}</b>
-            <span class="when">{{ monthName(event.startsAt) }} · {{ weekday(event.startsAt) }}</span>
+            <b class="number">{{ event.date.day }}</b>
+            <span class="when">{{ event.date.month }} · {{ weekday(event.startsAt) }}</span>
             <span>From {{ time(event.startsAt) }}</span>
           </div>
         </div>

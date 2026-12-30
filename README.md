@@ -11,6 +11,8 @@ npm run lint
 
 ## Editing the details
 
+Each event has a Nepali date, which guests see, and a clock time, which the countdown uses. Change both together.
+
 Everything lives in `src/config/wedding.js`: names, dates, venues, contacts and story.
 The countdown, map links and link preview follow from it.
 

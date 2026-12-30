@@ -1,6 +1,6 @@
 <script setup>
 import { wedding } from '../config/wedding.js'
-import { dottedDate, weekday } from '../utils/dates.js'
+import { fullDate, weekday } from '../utils/dates.js'
 import PaperCard from './PaperCard.vue'
 import SprigDivider from './SprigDivider.vue'
 </script>
@@ -14,7 +14,7 @@ import SprigDivider from './SprigDivider.vue'
       Whatever we know of love, we stole from you: from your kitchens, your scoldings, your prayers. Come and see what
       we made of it.
     </p>
-    <p class="date">{{ dottedDate(wedding.ceremonyAt, '2-digit') }}</p>
+    <p class="date">{{ fullDate(wedding.ceremonyDate) }}</p>
     <p class="label place">{{ weekday(wedding.ceremonyAt) }} · {{ wedding.city }}</p>
   </PaperCard>
 </template>
@@ -38,8 +38,8 @@ h2 {
 
 .date {
   margin-top: 20px;
-  font: 300 clamp(42px, 13.5vw, 72px) / 1 var(--serif);
-  letter-spacing: 0.04em;
+  font: 300 clamp(38px, 12vw, 68px) / 1 var(--serif);
+  font-variant-numeric: lining-nums;
   white-space: nowrap;
 }
 
