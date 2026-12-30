@@ -11,8 +11,7 @@ import SprigDivider from './SprigDivider.vue'
     <h2>Dear family &amp; friends</h2>
     <SprigDivider />
     <p class="lead">
-      Whatever we know of love, we stole from you: from your kitchens, your scoldings, your prayers. Come and see what
-      we made of it.
+      One life was never going to be enough to thank you. So we are joining two, and asking you to watch us begin.
     </p>
     <p class="date">{{ fullDate(wedding.ceremonyDate) }}</p>
     <p class="label place">{{ weekday(wedding.ceremonyAt) }} · {{ wedding.city }}</p>
