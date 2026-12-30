@@ -62,7 +62,8 @@ watch(
     <div class="layer" data-lag="0.12">
       <ParallaxPhoto
         class="arch"
-        src="img/couple-paint.jpg"
+        src="img/couple-alive.jpg"
+        loop="img/couple-alive.mp4"
         :alt="`${wedding.bride.firstName} and ${wedding.groom.firstName}`"
         is-priority
       />
