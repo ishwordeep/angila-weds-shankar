@@ -57,14 +57,14 @@ export const wedding = {
       caption: 'a secret, shared',
       nepaliTitle: 'पहिलो भेट',
       title: 'We met',
-      text: 'Nobody rang a bell. It looked like any other day, and it was the last ordinary one.',
+      text: 'It looked like any other day, and it was the last ordinary one.',
     },
     {
       photo: { src: 'img/story-fell.jpg', alt: 'Angila and Shankar in each other’s arms by the sea, painted in oils' },
       caption: 'nowhere else to be',
       nepaliTitle: 'माया',
       title: 'We fell',
-      text: 'The way evening enters a house: no one sees it happen, and then every lamp is lit.',
+      text: 'Slowly, then every day.',
     },
     {
       photo: {

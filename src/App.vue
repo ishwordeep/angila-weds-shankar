@@ -54,10 +54,6 @@ onMounted(() => document.fonts.ready.then(refreshScrollMotion))
       <LoveStory :moments="wedding.story" />
       <CountdownCard :ceremony-at="wedding.ceremonyAt" :ceremony-date="wedding.ceremonyDate" />
       <EventCards :events="wedding.events" />
-      <QuoteInterlude
-        text="In time we will lose our glasses, our keys and most of our arguments. Never each other."
-        has-silk
-      />
       <PersonalInvitation />
       <PalaceFinale />
       <SiteFooter />

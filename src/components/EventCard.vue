@@ -294,11 +294,6 @@ dd {
   animation: garland 4.5s ease-in-out infinite alternate;
 }
 
-.artwork :deep(.chandelier) {
-  transform-origin: 150px 0;
-  animation: chandelier 3s ease-in-out infinite alternate;
-}
-
 @keyframes flicker {
   50% {
     transform: scale(0.94, 1.08) skewX(3deg);
@@ -330,15 +325,6 @@ dd {
 @keyframes garland {
   to {
     transform: skewX(2deg);
-  }
-}
-
-@keyframes chandelier {
-  from {
-    transform: rotate(-2deg);
-  }
-  to {
-    transform: rotate(2deg);
   }
 }
 </style>

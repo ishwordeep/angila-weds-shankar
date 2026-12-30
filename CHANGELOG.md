@@ -16,6 +16,8 @@
 
 ### Changed
 
+- The reception card shows the couple welcoming guests at home, drawn to match the wedding card.
+- New wording for the story, and the quote before the personal invitation is gone.
 - The story shows the couple's own photos, painted in the style of the first portrait.
 - Dates are shown in the Nepali calendar only, on the site and in the link preview.
 - A personal link puts the guest's name on the sealed envelope.
