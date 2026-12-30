@@ -47,7 +47,7 @@ export const wedding = {
       startsAt: '2027-02-12T11:00:00+05:45',
       date: { day: 29, month: 'Magh', year: 2083 },
       venueLabel: 'At the groom’s home',
-      venue: 'Madhyabindu-6, Baruwa, Nawalparasi',
+      venue: 'Madhyabindu-6, Baruwa, Nawalpur',
     },
   ],
 
